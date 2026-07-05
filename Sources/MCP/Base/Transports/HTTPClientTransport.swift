@@ -484,7 +484,7 @@ public actor HTTPClientTransport: Transport {
                 do {
                     try await withThrowingTaskGroup { group in
                         group.addTask {
-                            try await Task.sleep(for: .seconds(timeout))
+                            try await Task.sleep(nanoseconds: UInt64(Double(timeout) * 1_000_000_000))
                         }
 
                         group.addTask {
@@ -527,7 +527,7 @@ public actor HTTPClientTransport: Transport {
                     if !isFirstAttempt {
                         let delayMs = self.retryInterval
                         logger.debug("⏳ Waiting before SSE reconnection", metadata: ["retryMs": "\(delayMs)"])
-                        try await Task.sleep(for: .milliseconds(delayMs))
+                        try await Task.sleep(nanoseconds: UInt64(Double(delayMs) * 1_000_000))
                         logger.debug("✓ Wait complete, reconnecting now")
                     }
                     isFirstAttempt = false

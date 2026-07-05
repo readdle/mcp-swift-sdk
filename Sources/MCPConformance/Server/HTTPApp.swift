@@ -251,7 +251,7 @@ actor HTTPApp {
 
     private func sessionCleanupLoop() async {
         while true {
-            try? await Task.sleep(for: .seconds(60))
+            try? await Task.sleep(nanoseconds: UInt64(Double(60) * 1_000_000_000))
 
             let now = Date()
             let expired = sessions.filter { _, context in

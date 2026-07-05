@@ -334,7 +334,7 @@ import Logging
                         "Attempting reconnection (\(reconnectAttempt)/\(reconnectionConfig.maxAttempts))..."
                     )
 
-                    try await Task.sleep(for: .seconds(delay))
+                    try await Task.sleep(nanoseconds: UInt64(Double(delay) * 1_000_000_000))
                     connection.cancel()
                 }
             }
@@ -422,7 +422,7 @@ import Logging
                 guard let self = self else { return }
 
                 // Initial delay before starting heartbeats
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
 
                 while !Task.isCancelled {
                     do {
@@ -433,11 +433,11 @@ import Logging
                         guard !isStopping && isConnected else { break }
 
                         try await self.sendHeartbeat()
-                        try await Task.sleep(for: .seconds(self.heartbeatConfig.interval))
+                        try await Task.sleep(nanoseconds: UInt64(Double(self.heartbeatConfig.interval) * 1_000_000_000))
                     } catch {
                         // If heartbeat fails, log and retry after a shorter interval
                         self.logger.warning("Heartbeat failed: \(error)")
-                        try? await Task.sleep(for: .seconds(2))
+                        try? await Task.sleep(nanoseconds: 2_000_000_000)
                     }
                 }
             }
@@ -550,7 +550,7 @@ import Logging
 
                                                     await self.setIsConnected(false)
 
-                                                    try? await Task.sleep(for: .milliseconds(500))
+                                                    try? await Task.sleep(nanoseconds: 500_000_000)
 
                                                     let currentIsStopping = await self.isStopping
                                                     if !currentIsStopping {
@@ -615,7 +615,7 @@ import Logging
                         }
 
                         // Brief pause before retry
-                        try await Task.sleep(for: .milliseconds(100))
+                        try await Task.sleep(nanoseconds: 100_000_000)
                         continue
                     }
 
@@ -670,7 +670,7 @@ import Logging
                                 Task {
                                     let delay = reconnectionConfig.backoffDelay(
                                         for: reconnectAttempt)
-                                    try? await Task.sleep(for: .seconds(delay))
+                                    try? await Task.sleep(nanoseconds: UInt64(Double(delay) * 1_000_000_000))
 
                                     if !isStopping {
                                         // Cancel the connection, then attempt to reconnect fully.
@@ -692,7 +692,7 @@ import Logging
                         } else {
                             // For other network errors, log but continue trying
                             do {
-                                try await Task.sleep(for: .milliseconds(100))  // 100ms pause
+                                try await Task.sleep(nanoseconds: 100_000_000)  // 100ms pause
                                 continue
                             } catch {
                                 logger.error("Failed to sleep after network error: \(error)")
@@ -718,7 +718,7 @@ import Logging
 
                             Task {
                                 let delay = reconnectionConfig.backoffDelay(for: reconnectAttempt)
-                                try? await Task.sleep(for: .seconds(delay))
+                                try? await Task.sleep(nanoseconds: UInt64(Double(delay) * 1_000_000_000))
 
                                 if !isStopping {
                                     self.connection.cancel()

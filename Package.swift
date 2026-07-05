@@ -6,9 +6,9 @@ import PackageDescription
 let package = Package(
     name: "mcp-swift-sdk",
     platforms: [
-        .macOS("13.0"),
-        .macCatalyst("16.0"),
-        .iOS("16.0"),
+        .macOS("12.0"),
+        .macCatalyst("15.0"),
+        .iOS("15.0"),
         .watchOS("9.0"),
         .tvOS("16.0"),
         .visionOS("1.0"),
@@ -28,7 +28,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", branch: "main"),
         .package(url: "https://github.com/apple/swift-system.git", from: "1.0.0"),
-        .package(url: "https://github.com/apple/swift-log.git", from: "1.5.0"),
+        .package(url: "https://github.com/apple/swift-log.git", from: "1.4.0"),
         .package(url: "https://github.com/mattt/eventsource.git", from: "1.1.0"),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.65.0"),
     ],

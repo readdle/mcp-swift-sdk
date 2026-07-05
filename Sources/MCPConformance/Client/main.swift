@@ -504,7 +504,7 @@ func runSSEScenario(_ args: [String]) async throws {
     ])
 
     // Give the GET SSE stream time to establish
-    try await Task.sleep(for: .milliseconds(500))
+    try await Task.sleep(nanoseconds: UInt64(Double(500) * 1_000_000))
 
     // Call the test_reconnection tool to trigger SSE stream closure and retry test.
     // The server will close the POST SSE stream without the response,
@@ -517,7 +517,7 @@ func runSSEScenario(_ args: [String]) async throws {
     ])
 
     // Keep the connection open briefly for the test to collect timing data
-    try await Task.sleep(for: .seconds(2))
+    try await Task.sleep(nanoseconds: UInt64(Double(2) * 1_000_000_000))
 
     // Disconnect
     await client.disconnect()

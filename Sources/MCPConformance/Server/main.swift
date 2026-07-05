@@ -120,7 +120,7 @@ func createConformanceServer(state: ServerState, transport: StatefulHTTPServerTr
             return .init(content: [.text(text: "Logging test completed", annotations: nil, _meta: nil)], isError: false)
         case "test_progress":
             let duration = params.arguments?["duration_ms"]?.intValue ?? 1000
-            try? await Task.sleep(for: .milliseconds(duration))
+            try? await Task.sleep(nanoseconds: UInt64(Double(duration) * 1_000_000))
             return .init(content: [.text(text: "Progress test completed", annotations: nil, _meta: nil)], isError: false)
         case "add_numbers":
             guard let a = params.arguments?["a"]?.intValue, let b = params.arguments?["b"]?.intValue else {
@@ -133,13 +133,13 @@ func createConformanceServer(state: ServerState, transport: StatefulHTTPServerTr
                     .init(progressToken: token, progress: 0, total: 100)
                 )
                 try await server?.notify(notification1)
-                try await Task.sleep(for: .microseconds(50))
+                try await Task.sleep(nanoseconds: UInt64(Double(50) * 1_000))
 
                 let notification2 = ProgressNotification.message(
                     .init(progressToken: token, progress: 50, total: 100)
                 )
                 try await server?.notify(notification2)
-                try await Task.sleep(for: .microseconds(50))
+                try await Task.sleep(nanoseconds: UInt64(Double(50) * 1_000))
 
                 let notification3 = ProgressNotification.message(
                     .init(progressToken: token, progress: 100, total: 100)
@@ -158,7 +158,7 @@ func createConformanceServer(state: ServerState, transport: StatefulHTTPServerTr
             try await server?.notify(log1)
 
             // Wait 50ms
-            try await Task.sleep(for: .milliseconds(50))
+            try await Task.sleep(nanoseconds: UInt64(Double(50) * 1_000_000))
 
             // Send second log message
             let log2 = LogMessageNotification.message(
@@ -167,7 +167,7 @@ func createConformanceServer(state: ServerState, transport: StatefulHTTPServerTr
             try await server?.notify(log2)
 
             // Wait another 50ms
-            try await Task.sleep(for: .milliseconds(50))
+            try await Task.sleep(nanoseconds: UInt64(Double(50) * 1_000_000))
 
             // Send third log message
             let log3 = LogMessageNotification.message(
@@ -184,7 +184,7 @@ func createConformanceServer(state: ServerState, transport: StatefulHTTPServerTr
                 await transport.closeSSEStream(forRequestID: requestID.description)
             }
             // Wait briefly for the client to reconnect before sending the response.
-            try await Task.sleep(for: .milliseconds(100))
+            try await Task.sleep(nanoseconds: UInt64(Double(100) * 1_000_000))
             return .init(content: [.text(text: "Reconnection test completed successfully. If you received this, the client properly reconnected after stream closure.", annotations: nil, _meta: nil)], isError: false)
         case "test_sampling":
             // Test LLM sampling - request sampling/createMessage from client
